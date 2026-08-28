@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Chatbot</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>RAG Chatbot</h2>
+                <button class="mobile-close-btn" id="mobileCloseBtn">×</button>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Documents</h3>
+                <div class="upload-zone" id="uploadZone">
+                    <p>Drag & drop PDF files here</p>
+                    <p>or</p>
+                    <button class="btn btn-outline" id="browseBtn">Browse Files</button>
+                    <input type="file" id="fileInput" accept=".pdf" multiple hidden>
+                </div>
+            </div>
+            
+            <div class="document-list-section">
+                <div class="list-header">
+                    <h3>Uploaded Files</h3>
+                    <button class="text-btn" id="clearAllBtn">Clear All</button>
+                </div>
+                <div class="document-list" id="documentList">
+                    <!-- Documents will be inserted here dynamically -->
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                <div class="header-info">
+                    <h2>Ask Questions</h2>
+                    <span class="document-count" id="documentCount">0 documents indexed</span>
+                </div>
+            </header>
+            
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message" id="welcomeMessage">
+                    <h3>Welcome to RAG Chatbot!</h3>
+                    <p>Upload some PDF documents in the sidebar, and ask questions about them here.</p>
+                </div>
+                <!-- Chat messages will be inserted here dynamically -->
+            </div>
+            
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea id="questionInput" placeholder="Ask a question about your documents... (Shift+Enter for newline)" rows="1"></textarea>
+                    <button id="sendBtn" class="btn btn-primary send-btn" disabled>➤</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
